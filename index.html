@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101513">
+<title>KIKU | 도쿄 긴자, 붉은 피안화와 스시</title>
+<style>
+:root{
+  --ink:#e9e4d8;--muted:#a7a99e;--gold:#c7a66a;--gold2:#e2c98f;--red:#9b3b40;
+  --bg:#101513;--panel:#18211e;--panel2:#202a26;--line:rgba(205,177,119,.25);
+  --serif:"Noto Serif KR","KoPub Batang","Batang",serif;--sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--sans);background:
+  radial-gradient(ellipse at 50% -10%,rgba(152,43,50,.18),transparent 36rem),
+  linear-gradient(135deg,rgba(255,255,255,.012) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.012) 50%,rgba(255,255,255,.012) 75%,transparent 75%) 0 0/12px 12px,
+  var(--bg);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.shell{width:min(920px,100%);margin:0 auto;padding:20px 18px 64px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.brand{font-family:var(--serif);font-size:14px;letter-spacing:.32em}
+.eyebrow{color:#bba77c;font-size:10px;letter-spacing:.28em;margin-top:5px}
+.hero{text-align:center;padding:26px 12px 20px;border-bottom:1px solid var(--line);position:relative}
+.hero:before,.hero:after{content:"";position:absolute;top:48%;width:clamp(24px,12vw,115px);height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.6}
+.hero:before{left:0}.hero:after{right:0;transform:scaleX(-1)}
+.mon{color:var(--gold2);font-family:var(--serif);font-size:30px;line-height:1;margin-bottom:10px}
+h1{font-family:var(--serif);font-weight:500;letter-spacing:.08em;font-size:clamp(25px,5vw,39px);line-height:1.4;margin:0}
+.subtitle{color:var(--muted);font-size:12px;letter-spacing:.12em;margin:9px 0 0}
+.timer-panel{margin:22px 0 28px;padding:18px 18px 16px;border:1px solid rgba(207,177,113,.48);border-radius:5px;background:linear-gradient(145deg,rgba(199,166,106,.10),rgba(19,27,24,.92) 38%),var(--panel);box-shadow:0 16px 48px rgba(0,0,0,.23);text-align:center;position:relative;overflow:hidden}
+.timer-panel:after{content:"";position:absolute;inset:6px;border:1px solid rgba(199,166,106,.11);pointer-events:none}
+.timer-label{font-size:11px;letter-spacing:.27em;color:var(--gold2)}
+.timer{font-variant-numeric:tabular-nums;letter-spacing:.07em;font-family:var(--serif);font-weight:500;font-size:clamp(58px,13vw,92px);line-height:1.2;margin:3px 0;color:#f4e9cf;text-shadow:0 0 28px rgba(226,201,143,.15)}
+.timer.ended{color:#df7775;text-shadow:0 0 24px rgba(190,65,65,.35)}
+.timer-status{height:18px;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.timer-controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);border-radius:3px;background:#26312c;color:var(--ink);padding:10px 15px;font-size:12px;letter-spacing:.08em;transition:.18s ease}
+.btn:hover{border-color:var(--gold);background:#303b34}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#151914;font-weight:700}
+.btn.primary:hover{background:var(--gold2)}
+.btn.subtle{background:transparent;color:var(--muted)}
+.btn.danger{background:rgba(124,40,45,.25);border-color:rgba(185,81,82,.6);color:#f0c6c2}
+.duration-set{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:13px;color:var(--muted);font-size:11px}
+.duration-set input{width:58px;background:#0e1411;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:7px;text-align:center}
+.section{margin:30px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 13px}
+.section-kicker{color:var(--gold);font-size:10px;letter-spacing:.22em;margin-bottom:5px}
+h2{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.06em;margin:0}
+.section-note{font-size:11px;color:var(--muted);text-align:right;line-height:1.6}
+.common-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.common-card{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.025),transparent 48%),var(--panel);min-height:200px;display:flex;flex-direction:column}
+.common-top{padding:17px 17px 10px;display:flex;justify-content:space-between;align-items:center}
+.common-code{font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.lock-mark{color:#8e8b7b;font-size:17px}
+.common-title{font-family:var(--serif);font-size:19px;padding:0 17px;margin:0 0 8px;font-weight:500}
+.common-intro{font-size:11px;color:var(--muted);padding:0 17px;line-height:1.65;margin:0 0 15px}
+.common-body{margin:0 17px 16px;padding:13px 14px;background:rgba(7,12,10,.48);border-left:2px solid var(--gold);font-size:13px;line-height:1.85;color:#eee8dc;white-space:pre-line}
+.common-actions{padding:0 17px 17px;margin-top:auto}
+.common-card.revealed{border-color:rgba(199,166,106,.58)}
+.common-card.revealed .lock-mark{color:var(--gold2)}
+.person-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.person-card{border:1px solid var(--line);border-radius:4px;background:linear-gradient(160deg,rgba(255,255,255,.035),transparent 65%),var(--panel);padding:14px 9px 13px;text-align:center;min-height:124px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.person-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.person-name{font-family:var(--serif);font-size:17px;letter-spacing:.05em}
+.person-role{font-size:10px;color:var(--muted);line-height:1.45;margin:6px 0 11px;min-height:28px}
+.person-open{font-size:10px;color:var(--gold2);letter-spacing:.08em;border-top:1px solid var(--line);width:100%;padding-top:9px}
+.notice{border:1px solid rgba(199,166,106,.2);background:rgba(199,166,106,.045);padding:13px 15px;color:var(--muted);font-size:11px;line-height:1.8;margin-top:13px}
+.final-card{border:1px solid rgba(155,59,64,.55);background:linear-gradient(145deg,rgba(155,59,64,.14),rgba(24,33,30,.95) 65%);padding:18px;border-radius:4px}
+.final-card h3{font-family:var(--serif);font-size:18px;font-weight:500;margin:0 0 7px}
+.final-text{font-size:13px;line-height:1.9;color:#eee5d9;margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(185,81,82,.35)}
+.final-culprit{font-family:var(--serif);font-size:28px;color:#f0c6c2;letter-spacing:.12em;margin:5px 0 8px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display:flex;justify-content:space-between;gap:12px;color:#777e75;font-size:10px;letter-spacing:.12em}
+/* private reveal overlay */
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(4,8,6,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay[hidden]{display:none}
+.modal{width:min(560px,100%);max-height:min(84vh,760px);overflow:auto;background:linear-gradient(145deg,#202b26,#111815 68%);border:1px solid rgba(199,166,106,.55);border-radius:5px;box-shadow:0 22px 80px rgba(0,0,0,.65);padding:21px}
+.modal-top{display:flex;align-items:start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:15px}
+.modal-eyebrow{font-size:10px;color:var(--gold);letter-spacing:.2em;margin-bottom:5px}
+.modal-title{font-family:var(--serif);font-size:23px;font-weight:500;margin:0}
+.icon-close{border:1px solid var(--line);color:var(--muted);background:transparent;border-radius:3px;width:34px;height:34px;font-size:19px;flex:0 0 auto}
+.modal-help{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 15px}
+.hint-pick-list{display:grid;gap:9px}
+.hint-pick{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--ink);border-radius:3px}
+.hint-pick:hover{border-color:var(--gold);background:rgba(199,166,106,.08)}
+.hint-pick strong{font-family:var(--serif);font-weight:500;font-size:17px}
+.hint-pick small{color:var(--muted);font-size:10px;letter-spacing:.1em}
+.hint-content{background:rgba(6,11,9,.55);border:1px solid rgba(199,166,106,.22);padding:18px;border-radius:3px}
+.hint-keyword{display:inline-block;color:var(--gold2);border:1px solid rgba(199,166,106,.4);font-size:10px;letter-spacing:.15em;padding:5px 8px;margin-bottom:13px}
+.hint-content h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0 0 10px}
+.hint-content p{font-size:14px;line-height:1.95;margin:0;color:#eee8dd;white-space:pre-line}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+@media(max-width:700px){.person-grid{grid-template-columns:repeat(2,1fr)}.person-card:last-child:nth-child(odd){grid-column:1/-1}.person-card{min-height:113px}.common-grid{grid-template-columns:1fr}.common-card{min-height:0}.common-title{font-size:18px}.section-head{align-items:start;flex-direction:column}.section-note{text-align:left}}
+@media(max-width:380px){.shell{padding-left:12px;padding-right:12px}.timer-panel{padding-left:10px;padding-right:10px}.timer-controls .btn{padding:9px 11px}.person-grid{gap:7px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span class="brand">KIKU · 菊</span><span>GINZA / PRIVATE DINNER</span></div>
+  <header class="hero">
+    <div class="mon">菊</div>
+    <h1>도쿄 긴자,<br>붉은 피안화와 스시</h1>
+    <p class="subtitle">THE LAST COURSE · NO GAME MASTER</p>
+  </header>
+
+  <section class="timer-panel" aria-label="게임 카운트다운">
+    <div class="timer-label">DINNER SESSION · COUNTDOWN</div>
+    <div class="timer" id="timerDisplay" aria-live="off">45:00</div>
+    <div class="timer-status" id="timerStatus">게임 시작 전 · 45분</div>
+    <div class="timer-controls">
+      <button class="btn primary" id="startPauseBtn" type="button">시작</button>
+      <button class="btn" id="resetTimerBtn" type="button">초기화</button>
+    </div>
+    <div class="duration-set">
+      <label for="durationInput">시간 설정</label>
+      <input id="durationInput" type="number" min="1" max="180" value="45" inputmode="numeric">
+      <span>분</span>
+      <button class="btn subtle" id="setDurationBtn" type="button">설정 적용</button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="commonHeading">
+    <div class="section-head">
+      <div><div class="section-kicker">PUBLIC EVIDENCE</div><h2 id="commonHeading">공용 힌트</h2></div>
+      <div class="section-note">각 힌트는 공개 버튼을 누르면<br>새 게임 전까지 계속 표시됩니다.</div>
+    </div>
+    <div class="common-grid">
+      <article class="common-card" id="commonCardA">
+        <div class="common-top"><span class="common-code">PUBLIC CLUE · A</span><span class="lock-mark" id="commonLockA">◇</span></div>
+        <h3 class="common-title">독성 물질의 발현 시간</h3>
+        <p class="common-intro">피해자의 사망 원인 물질에 대한 감정 결과</p>
+        <div class="common-body" id="commonBodyA" hidden>피해자에게서 검출된 사망 원인 물질은 섭취 즉시 증상이 나타나는 종류가 아닙니다. 일반적으로 섭취 후 약 20~40분이 경과한 뒤 증상이 발현되는 것으로 확인되었습니다.</div>
+        <div class="common-actions"><button class="btn primary" id="revealA" type="button">힌트 A 공개</button></div>
+      </article>
+      <article class="common-card" id="commonCardB">
+        <div class="common-top"><span class="common-code">PUBLIC CLUE · B</span><span class="lock-mark" id="commonLockB">◇</span></div>
+        <h3 class="common-title">혈액 및 위 내용물 감정</h3>
+        <p class="common-intro">피해자 신체에서 확인된 초기 감정 결과</p>
+        <div class="common-body" id="commonBodyB" hidden>피해자의 혈액과 위 내용물에서 독성 성분이 검출되었습니다. 위 내용물에는 여러 코스의 음식물이 섞여 있어, 초기 감정만으로는 말차·참치 뱃살 초밥·간장 중 어느 경로로 사망 원인 물질이 유입되었는지 특정할 수 없었습니다.</div>
+        <div class="common-actions"><button class="btn primary" id="revealB" type="button">힌트 B 공개</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privateHeading">
+    <div class="section-head">
+      <div><div class="section-kicker">PRIVATE EVIDENCE</div><h2 id="privateHeading">인물별 개인 힌트</h2></div>
+      <div class="section-note">인물을 선택한 뒤 키워드를 터치하세요.<br>닫기를 누르면 내용은 즉시 사라집니다.</div>
+    </div>
+    <div class="person-grid" id="personGrid">
+      <button class="person-card" type="button" data-character="chef"><span class="person-name">조셰프</span><span class="person-role">보조 셰프 · 20대 여성</span><span class="person-open">개인 힌트 열람　↗</span></button>
+      <button class="person-card" type="button" data-character="business"><span class="person-name">김사업</span><span class="person-role">VIP 사업가 · 30대 남성</span><span class="person-open">개인 힌트 열람　↗</span></button>
+      <button class="person-card" type="button" data-character="owner"><span class="person-name">박오너</span><span class="person-role">오너 / 수석 셰프 · 40대 남성</span><span class="person-open">개인 힌트 열람　↗</span></button>
+      <button class="person-card" type="button" data-character="editor"><span class="person-name">조기자</span><span class="person-role">미식 잡지 수석 에디터 · 30대 여성</span><span class="person-open">개인 힌트 열람　↗</span></button>
+      <button class="person-card" type="button" data-character="secretary"><span class="person-name">조비서</span><span class="person-role">개인 비서 · 30대 남성</span><span class="person-open">개인 힌트 열람　↗</span></button>
+    </div>
+    <div class="notice">개인 힌트는 A/B 두 장으로 구성되어 있습니다. 목록에는 내용 대신 키워드만 표시됩니다. 플레이어가 확인을 마치면 반드시 <b>닫기</b>를 눌러 메인 화면으로 돌아가세요.</div>
+  </section>
+
+  <section class="section" aria-labelledby="finalHeading">
+    <div class="section-head">
+      <div><div class="section-kicker">FINAL REVELATION</div><h2 id="finalHeading">최종 범인 발표</h2></div>
+      <div class="section-note">최종 투표와 변론이 끝난 뒤<br>마지막으로 공개하세요.</div>
+    </div>
+    <div class="final-card" id="finalCard">
+      <h3>마지막 코스의 진실</h3>
+      <p class="modal-help">최종 발표 전까지 아래 내용은 비공개입니다.</p>
+      <button class="btn danger" id="revealFinalBtn" type="button">최종 정답 공개</button>
+      <div id="finalReveal" hidden>
+        <div class="final-text">
+          <div class="section-kicker">THE CULPRIT</div>
+          <div class="final-culprit">박오너</div>
+          키쿠의 오너이자 수석 셰프인 박오너가 최종 진범입니다. 그는 불법 유통 경로로 입수한 밍크고래 고기를 참치 뱃살로 위장해 제공해 왔습니다. 야마모토가 메인 재료의 정체와 납품 경로를 확인하려 하자, 이를 막기 위해 20:00 메인 초밥에 지연 발현형 독성 물질을 넣었습니다. 야마모토는 초밥을 먹은 뒤 20:20 사망했습니다.<br><br>
+          조기자는 간장 종지에 별도의 독성 물질을 넣어 살해를 시도했지만, 야마모토는 간장을 사용하지 않았습니다. 피해자의 몸에서 확인된 사망 원인 물질은 메인 초밥에서 검출됩니다. 수상한 행동과 실제 사망 원인은 구분해야 합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>KIKU · GINZA CASE FILE</span><span>ONE DEVICE / NO GAME MASTER</span></footer>
+</div>
+
+<div class="overlay" id="privateOverlay" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="privateModalTitle">
+    <div class="modal-top">
+      <div><div class="modal-eyebrow">PRIVATE CLUE ACCESS</div><h2 class="modal-title" id="privateModalTitle">개인 힌트</h2></div>
+      <button class="icon-close" id="modalX" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="privateModalContent"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const storage = {
+    get(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, String(value)); } catch {} },
+    remove(key) { try { localStorage.removeItem(key); } catch {} }
+  };
+
+  const hints = {
+    chef: {name:'조셰프', items:[
+      {letter:'A',keyword:'과거사',title:'10년 전 기사 스크랩',body:'야마모토의 과거 기사와 무라타의 가게 폐업, 딸 사쿠라의 이름이 확인됩니다.'},
+      {letter:'B',keyword:'말차 기록',title:'말차 서빙 기록',body:'19:55 야마모토에게 제공된 말차를 조셰프가 준비해 직접 전달한 사실이 확인됩니다.'}
+    ]},
+    business: {name:'김사업', items:[
+      {letter:'A',keyword:'사업 피해',title:'사업 피해 및 금품 전달',body:'약 3억 원의 전달과 야마모토의 혹평, 주가 35% 하락, 투자자 이탈 및 가맹 계약 취소 정황이 확인됩니다.'},
+      {letter:'B',keyword:'녹음 기록',title:'소형 녹음기 복구',body:'김사업이 가져온 작은 녹음기에서 야마모토와 금품 전달 및 평가 약속을 두고 대화한 기록이 복구됩니다. 김사업이 금품 전달 사실을 입증하려 했다는 점을 뒷받침하지만, 간장 종지에 독성 물질을 넣었다는 증거는 아닙니다.'}
+    ]},
+    owner: {name:'박오너', items:[
+      {letter:'A',keyword:'식자재 출처',title:'주방 냉장고 식자재',body:'원산지와 유통 경로가 명확하지 않은 밍크고래 고기 상자가 발견됩니다.'},
+      {letter:'B',keyword:'납품 메모',title:'야마모토의 확인 메모',body:'“오늘 식사 후 박오너와 납품 경로를 확인할 것.”이라는 메모가 휴대전화에서 발견됩니다.'}
+    ]},
+    editor: {name:'조기자', items:[
+      {letter:'A',keyword:'오보 문제',title:'성게알 원산지 오보',body:'가이드북의 주장이 경매 증명서와 납품 기록에 어긋났고, 오류 가능성을 알고도 정정하지 않은 정황이 확인됩니다.'},
+      {letter:'B',keyword:'간장 종지 CCTV',title:'19:37 식탁 CCTV',body:'식탁 카메라에 조기자가 작은 케이스를 꺼내 야마모토 앞의 간장 종지 쪽으로 손을 뻗는 모습이 촬영되어 있습니다. 손과 종지 일부가 가려져 실제로 무엇을 했는지 영상만으로 확정할 수는 없습니다.'}
+    ]},
+    secretary: {name:'조비서', items:[
+      {letter:'A',keyword:'책임 전가',title:'책임 전가 메시지',body:'야마모토가 문제 발생 시 금품 전달 책임을 조비서에게 넘기려 했다는 메시지가 복구됩니다.'},
+      {letter:'B',keyword:'서류봉투',title:'서류봉투 반출 장면',body:'식당 내부 CCTV에 사건 직후 조비서가 코트 안쪽에 넣어 두었던 서류봉투를 자신의 가방 안쪽 칸으로 옮기는 모습이 촬영되어 있습니다.'}
+    ]}
+  };
+
+  // Public clues remain visible until the whole game is reset.
+  function setCommon(which, revealed) {
+    const body = $('commonBody' + which);
+    const button = $('reveal' + which);
+    const card = $('commonCard' + which);
+    const lock = $('commonLock' + which);
+    body.hidden = !revealed;
+    button.hidden = revealed;
+    card.classList.toggle('revealed', revealed);
+    lock.textContent = revealed ? '◆' : '◇';
+    storage.set('kiku_common_' + which.toLowerCase(), revealed ? '1' : '0');
+  }
+  setCommon('A', storage.get('kiku_common_a','0') === '1');
+  setCommon('B', storage.get('kiku_common_b','0') === '1');
+  $('revealA').addEventListener('click', () => setCommon('A', true));
+  $('revealB').addEventListener('click', () => setCommon('B', true));
+
+  // Private clue content is inserted only after a player selects a clue.
+  const overlay = $('privateOverlay');
+  const modalContent = $('privateModalContent');
+  let activeCharacter = null;
+  function closePrivate() {
+    modalContent.replaceChildren();
+    overlay.hidden = true;
+    activeCharacter = null;
+  }
+  function showHintList(key) {
+    activeCharacter = key;
+    const person = hints[key];
+    $('privateModalTitle').textContent = person.name + ' · 개인 힌트';
+    const help = document.createElement('p');
+    help.className = 'modal-help';
+    help.textContent = '확인할 힌트의 키워드를 선택하세요. 실제 내용은 선택한 뒤에만 표시됩니다.';
+    const list = document.createElement('div');
+    list.className = 'hint-pick-list';
+    person.items.forEach((item, index) => {
+      const button = document.createElement('button');
+      button.className = 'hint-pick';
+      button.type = 'button';
+      const label = document.createElement('strong');
+      label.textContent = item.keyword;
+      const detail = document.createElement('small');
+      detail.textContent = 'HINT ' + item.letter + '  ·  열람';
+      button.append(label, detail);
+      button.addEventListener('click', () => showHint(key, index));
+      list.append(button);
+    });
+    modalContent.replaceChildren(help, list);
+  }
+  function showHint(key, index) {
+    const person = hints[key];
+    const item = person.items[index];
+    $('privateModalTitle').textContent = person.name + ' · HINT ' + item.letter;
+    const content = document.createElement('article');
+    content.className = 'hint-content';
+    const keyword = document.createElement('span');
+    keyword.className = 'hint-keyword';
+    keyword.textContent = item.keyword;
+    const title = document.createElement('h3');
+    title.textContent = item.title;
+    const body = document.createElement('p');
+    body.textContent = item.body;
+    content.append(keyword, title, body);
+    const note = document.createElement('p');
+    note.className = 'modal-help';
+    note.style.marginTop = '13px';
+    note.textContent = '열람이 끝나면 닫기를 눌러 내용을 가려 주세요.';
+    const actions = document.createElement('div');
+    actions.className = 'modal-actions';
+    const close = document.createElement('button');
+    close.className = 'btn primary';
+    close.type = 'button';
+    close.textContent = '닫기';
+    close.addEventListener('click', closePrivate);
+    actions.append(close);
+    modalContent.replaceChildren(content, note, actions);
+  }
+  document.querySelectorAll('[data-character]').forEach(button => {
+    button.addEventListener('click', () => {
+      showHintList(button.dataset.character);
+      overlay.hidden = false;
+      $('modalX').focus();
+    });
+  });
+  $('modalX').addEventListener('click', closePrivate);
+  overlay.addEventListener('click', (event) => { if (event.target === overlay) closePrivate(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !overlay.hidden) closePrivate(); });
+
+  // Final reveal remains open until a new game reset.
+  const finalReveal = $('finalReveal');
+  const finalBtn = $('revealFinalBtn');
+  if (storage.get('kiku_final_revealed','0') === '1') {
+    finalReveal.hidden = false;
+    finalBtn.hidden = true;
+  }
+  finalBtn.addEventListener('click', () => {
+    if (!window.confirm('최종 범인과 사건의 진실을 공개할까요? 모든 플레이어의 최종 투표가 끝났는지 확인하세요.')) return;
+    finalReveal.hidden = false;
+    finalBtn.hidden = true;
+    storage.set('kiku_final_revealed','1');
+    finalReveal.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // Countdown uses an absolute end time, so tab throttling does not lose time.
+  const timerDisplay = $('timerDisplay');
+  const timerStatus = $('timerStatus');
+  const startPauseBtn = $('startPauseBtn');
+  const durationInput = $('durationInput');
+  const storedRemaining = storage.get('kiku_timer_remaining', null);
+  let remainingMs = storedRemaining === null ? 2700000 : Math.max(0, Number(storedRemaining) || 0);
+  let endAt = Number(storage.get('kiku_timer_end', 0)) || 0;
+  let running = storage.get('kiku_timer_running','0') === '1' && endAt > 0;
+  let timerInterval = null;
+  const format = (ms) => {
+    const seconds = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
+  };
+  function saveTimer() {
+    storage.set('kiku_timer_remaining', remainingMs);
+    storage.set('kiku_timer_end', running ? endAt : 0);
+    storage.set('kiku_timer_running', running ? '1' : '0');
+  }
+  function renderTimer() {
+    if (running) remainingMs = Math.max(0, endAt - Date.now());
+    timerDisplay.textContent = format(remainingMs);
+    timerDisplay.classList.toggle('ended', remainingMs <= 0);
+    if (remainingMs <= 0) {
+      running = false;
+      remainingMs = 0;
+      startPauseBtn.textContent = '종료됨';
+      startPauseBtn.disabled = true;
+      timerStatus.textContent = '시간 종료';
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      saveTimer();
+      return;
+    }
+    startPauseBtn.textContent = running ? '일시정지' : '시작';
+    startPauseBtn.disabled = false;
+    timerStatus.textContent = running ? '남은 시간 · 진행 중' : (remainingMs === 2700000 ? '게임 시작 전 · 45분' : '일시정지');
+  }
+  function tick() {
+    const before = remainingMs;
+    renderTimer();
+    if (before > 0 && remainingMs === 0) {
+      timerStatus.textContent = '시간 종료 · 최종 지목을 진행하세요';
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 660;
+          gain.gain.setValueAtTime(.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.12, ctx.currentTime + .03);
+          gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .8);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + .85);
+        }
+      } catch {}
+    }
+  }
+  if (running) {
+    if (endAt <= Date.now()) { remainingMs = 0; running = false; saveTimer(); }
+    else timerInterval = setInterval(tick, 250);
+  }
+  renderTimer();
+  startPauseBtn.addEventListener('click', () => {
+    if (running) {
+      remainingMs = Math.max(0, endAt - Date.now());
+      running = false;
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      saveTimer(); renderTimer();
+    } else if (remainingMs > 0) {
+      endAt = Date.now() + remainingMs;
+      running = true;
+      saveTimer();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(tick, 250);
+      renderTimer();
+    }
+  });
+  function resetTimer(ms) {
+    running = false;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    remainingMs = ms;
+    endAt = 0;
+    saveTimer();
+    renderTimer();
+  }
+  $('resetTimerBtn').addEventListener('click', () => {
+    const mins = Math.min(180, Math.max(1, Number(durationInput.value) || 45));
+    resetTimer(mins * 60000);
+  });
+  $('setDurationBtn').addEventListener('click', () => {
+    const mins = Number(durationInput.value);
+    if (!Number.isFinite(mins) || mins < 1 || mins > 180) {
+      alert('1~180분 사이로 설정해 주세요.');
+      durationInput.focus(); return;
+    }
+    resetTimer(mins * 60000);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderTimer(); });
+
+  // Reset the whole table for a fresh session.
+  const resetGameButton = document.createElement('button');
+  resetGameButton.className = 'btn subtle';
+  resetGameButton.type = 'button';
+  resetGameButton.textContent = '새 게임 초기화';
+  resetGameButton.style.marginTop = '16px';
+  resetGameButton.addEventListener('click', () => {
+    if (!window.confirm('공용 힌트 공개 상태, 최종 정답 공개, 카운트다운을 모두 초기화할까요?')) return;
+    closePrivate();
+    setCommon('A', false); setCommon('B', false);
+    finalReveal.hidden = true; finalBtn.hidden = false;
+    storage.set('kiku_final_revealed','0');
+    durationInput.value = '45';
+    resetTimer(45 * 60000);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('finalCard').append(resetGameButton);
+})();
+</script>
+</body>
+</html>
