@@ -90,7 +90,54 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 .hint-content h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0 0 10px}
 .hint-content p{font-size:14px;line-height:1.95;margin:0;color:#eee8dd;white-space:pre-line}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-@media(max-width:700px){.person-grid{grid-template-columns:repeat(2,1fr)}.person-card:last-child:nth-child(odd){grid-column:1/-1}.person-card{min-height:113px}.common-grid{grid-template-columns:1fr}.common-card{min-height:0}.common-title{font-size:18px}.section-head{align-items:start;flex-direction:column}.section-note{text-align:left}}
+
+/* public field archive */
+.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field-card{position:relative;min-height:145px;text-align:left;padding:17px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(150deg,rgba(255,255,255,.035),transparent 60%),var(--panel);color:var(--ink);display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.field-card:after{content:"";position:absolute;right:-18px;bottom:-25px;width:92px;height:92px;border:1px solid rgba(199,166,106,.12);border-radius:50%}
+.field-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.field-no{font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.field-name{font-family:var(--serif);font-size:19px;font-weight:500}
+.field-summary{font-size:11px;line-height:1.7;color:var(--muted);max-width:90%}
+.field-action{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.1em;color:var(--gold2)}
+.field-detail{font-size:13px;line-height:1.9;color:#eee8dd}
+.field-detail p{margin:0 0 12px}
+.field-detail p:last-child{margin-bottom:0}
+.field-note{padding:12px 13px;border-left:2px solid var(--gold);background:rgba(199,166,106,.07);color:#d8cfbd;font-size:11px;line-height:1.8;margin-top:14px}
+.menu-sheet{border:1px solid rgba(199,166,106,.32);padding:15px;background:linear-gradient(150deg,rgba(199,166,106,.08),transparent 55%),rgba(7,12,10,.4)}
+.menu-heading{text-align:center;color:var(--gold2);font-family:var(--serif);font-size:18px;letter-spacing:.16em;margin-bottom:4px}
+.menu-sub{text-align:center;color:var(--muted);font-size:9px;letter-spacing:.2em;margin-bottom:14px}
+.menu-row{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(199,166,106,.16)}
+.menu-time{font-size:11px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.menu-dish{font-family:var(--serif);font-size:14px;color:var(--ink)}
+.menu-caption{font-size:10px;color:var(--muted);margin-top:2px}
+.venue-map{border:1px solid rgba(199,166,106,.3);padding:12px;background:rgba(7,12,10,.42)}
+.map-room{border:1px solid rgba(199,166,106,.2);padding:10px;display:grid;gap:12px}
+.map-entry{text-align:center;padding:8px;border:1px dashed rgba(199,166,106,.45);color:var(--gold2);font-size:11px;letter-spacing:.08em}
+.map-flow{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:10px}
+.map-flow:before,.map-flow:after{content:"";height:1px;flex:1;background:rgba(199,166,106,.2)}
+.map-counter{border:1px solid rgba(199,166,106,.4);padding:10px;background:rgba(199,166,106,.045)}
+.map-counter-title{text-align:center;color:var(--gold2);font-size:10px;letter-spacing:.18em;margin-bottom:9px}
+.map-seats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.map-seat{padding:10px 7px;border:1px solid rgba(255,255,255,.12);text-align:center;font-size:11px;color:var(--muted);background:rgba(255,255,255,.025)}
+.map-seat.victim{border-color:rgba(155,59,64,.7);background:rgba(155,59,64,.12);color:#f0c6c2}
+.map-seat.adjacent{border-color:rgba(199,166,106,.5);color:var(--gold2)}
+.map-service{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map-zone{padding:10px;text-align:center;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.1);color:var(--muted);font-size:10px}
+.scene-list{display:grid;gap:8px;margin-top:12px}
+.scene-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(199,166,106,.15)}
+.scene-item:last-child{border-bottom:0}
+.scene-mark{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px}
+.ticket{max-width:390px;margin:0 auto;padding:17px 15px;background:#e8dfca;color:#4a4438;position:relative;box-shadow:0 10px 28px rgba(0,0,0,.25);transform:rotate(-.4deg)}
+.ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;height:1px;border-top:1px dashed rgba(74,68,56,.35)}
+.ticket:before{top:7px}.ticket:after{bottom:7px}
+.ticket-brand{text-align:center;font-family:var(--serif);font-size:15px;letter-spacing:.2em;padding:5px 0 10px;border-bottom:1px solid rgba(74,68,56,.22)}
+.ticket-title{text-align:center;font-size:10px;letter-spacing:.2em;margin:11px 0;color:#75684f}
+.ticket-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dotted rgba(74,68,56,.2);font-size:10px}
+.ticket-row strong{font-weight:700}
+.ticket-stamp{text-align:center;color:#8c3d35;font-family:var(--serif);font-size:15px;letter-spacing:.18em;border:1px solid rgba(140,61,53,.55);width:max-content;padding:4px 9px;margin:13px auto 5px;transform:rotate(-5deg)}
+
+@media(max-width:700px){.field-grid{grid-template-columns:1fr}.person-grid{grid-template-columns:repeat(2,1fr)}.person-card:last-child:nth-child(odd){grid-column:1/-1}.person-card{min-height:113px}.common-grid{grid-template-columns:1fr}.common-card{min-height:0}.common-title{font-size:18px}.section-head{align-items:start;flex-direction:column}.section-note{text-align:left}}
 @media(max-width:380px){.shell{padding-left:12px;padding-right:12px}.timer-panel{padding-left:10px;padding-right:10px}.timer-controls .btn{padding:9px 11px}.person-grid{gap:7px}}
 </style>
 </head>
@@ -136,10 +183,36 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
         <div class="common-top"><span class="common-code">PUBLIC CLUE · 2</span><span class="lock-mark" id="commonLockB">◇</span></div>
         <h3 class="common-title">피해자 신체 감식 결과</h3>
         <p class="common-intro">독살 흔적 외에 별도의 외상이나 상흔이 있었는지 확인한 결과</p>
-        <div class="common-body" id="commonBodyB" hidden>야마모토의 신체 감식 결과, 사망 원인은 독성 물질 섭취에 의한 것으로 확인되었습니다. 신체에는 외부 충격이나 자상 등 별도의 상흔이 발견되지 않았습니다. 피부 표면에서도 주사 바늘을 비롯한 날카로운 도구로 생긴 천자흔은 확인되지 않았습니다. 독성 물질 이외의 물리적 공격이 사망에 관여한 흔적은 발견되지 않았습니다.</div>
+        <div class="common-body" id="commonBodyB" hidden>야마모토의 신체 감식 결과, 사망 원인은 독성 물질에 의한 것으로 확인되었습니다. 신체에는 외부 충격이나 자상 등 별도의 상흔이 발견되지 않았습니다. 피부 표면에서도 주사 바늘을 비롯한 날카로운 도구로 생긴 천자흔은 확인되지 않았습니다. 독성 물질 이외의 물리적 공격이 사망에 관여한 흔적은 발견되지 않았습니다.</div>
         <div class="common-actions"><button class="btn primary" id="revealB" type="button">힌트 2 공개</button></div>
       </article>
     </div>
+  </section>
+
+  <section class="section" aria-labelledby="fieldHeading">
+    <div class="section-head">
+      <div><div class="section-kicker">THE KIKU ARCHIVE</div><h2 id="fieldHeading">현장 자료실</h2></div>
+      <div class="section-note">힌트 열람 횟수와 관계없이<br>모든 참가자가 자유롭게 확인할 수 있습니다.</div>
+    </div>
+    <div class="field-grid" id="fieldGrid">
+      <button class="field-card" type="button" data-field="menu">
+        <span class="field-no">FIELD FILE · 01</span><span class="field-name">오늘의 오마카세</span>
+        <span class="field-summary">키쿠에서 제공된 코스와 각 음식의 시각을 기록한 메뉴 카드</span><span class="field-action">메뉴 카드 열람 ↗</span>
+      </button>
+      <button class="field-card" type="button" data-field="layout">
+        <span class="field-no">FIELD FILE · 02</span><span class="field-name">식당 공간 배치도</span>
+        <span class="field-summary">히노끼 카운터와 입구, 주방 및 서비스 동선</span><span class="field-action">배치도 열람 ↗</span>
+      </button>
+      <button class="field-card" type="button" data-field="scene">
+        <span class="field-no">FIELD FILE · 03</span><span class="field-name">사건 현장 기록</span>
+        <span class="field-summary">20:20, 야마모토가 쓰러진 직후 현장에서 확인된 모습</span><span class="field-action">현장 기록 열람 ↗</span>
+      </button>
+      <button class="field-card" type="button" data-field="ticket">
+        <span class="field-no">FIELD FILE · 04</span><span class="field-name">오래된 호텔 보관증</span>
+        <span class="field-summary">야마모토의 개인 소지품에서 발견된 오래된 보관증 한 장</span><span class="field-action">소지품 기록 열람 ↗</span>
+      </button>
+    </div>
+    <div class="notice">현장 자료실은 게임 내내 자유롭게 열람할 수 있는 공통 자료입니다. 이 자료들은 개인 힌트 공개 횟수를 소모하지 않습니다.</div>
   </section>
 
   <section class="section" aria-labelledby="privateHeading">
@@ -202,24 +275,24 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 
   const hints = {
     chef: {name:'조셰프', items:[
-      {letter:'A',keyword:'10년 전의 혹평 기사',title:'무라타의 스시집 폐업 기록',body:'10년 전 야마모토는 조셰프의 아버지 무라타가 운영하던 작은 스시집에 혹평을 담은 기사를 냈습니다. 기사에는 사실과 다른 내용도 포함되어 있었고, 보도 이후 손님이 급격히 줄어 가게는 결국 문을 닫았습니다. 무라타는 가게를 잃은 뒤 스스로 목숨을 끊었습니다. 당시 기사와 관련 기록에는 무라타의 딸 이름이 사쿠라라고 적혀 있습니다.'},
-      {letter:'B',keyword:'의문의 바늘',title:'개인 소지품에서 발견된 날카로운 바늘',body:'조셰프의 개인 소지품을 확인하던 중 끝이 날카로운 가느다란 주사 바늘 하나가 발견되었습니다. 바늘 표면에는 정체를 알 수 없는 액체가 묻어 있었습니다.'}
+      {letter:'A',keyword:'신문 스크랩',title:'10년 전 무라타의 스시집 폐업 기록',body:'10년 전, 스시집을 운영하던 무라타라는 인물이 야마모토의 혹평 기사 이후 목숨을 끊은 사실이 확인됩니다. 당시 기사에는 무라타의 딸 이름이 사쿠라라고 기록되어 있습니다.'},
+      {letter:'B',keyword:'소지품',title:'개인 소지품에서 발견된 날카로운 바늘',body:'조셰프의 개인 소지품을 확인하던 중 끝이 날카로운 가느다란 주사 바늘 하나가 발견되었습니다. 바늘 표면에는 정체를 알 수 없는 액체가 묻어 있었습니다.'}
     ]},
     business: {name:'김사업', items:[
-      {letter:'A',keyword:'3억 원의 금품과 사업 손실',title:'금품 전달과 무너진 사업 기반',body:'김사업은 야마모토에게 약 3억 원 상당의 금품을 전달했지만, 야마모토는 우호적인 평가를 내놓지 않았습니다. 이후 야마모토의 혹평으로 김사업 회사의 주가는 약 35% 하락했고, 투자자 이탈과 가맹 계약 취소가 이어졌습니다. 김사업은 사업을 유지하기 위해 개인 자산을 담보로 잡고 부채까지 부담한 정황이 확인됩니다.'},
-      {letter:'B',keyword:'소형 녹음기의 복구 내용',title:'야마모토와 나눈 거래 대화',body:'김사업이 소지하고 있던 작은 녹음기에서 야마모토와 금품 전달 및 평가 약속을 두고 나눈 대화 일부가 복구되었습니다. 녹음에는 김사업이 금품을 전달하고 그 대가로 우호적인 평가를 기대했던 정황이 담겨 있습니다. 야마모토가 실제로 평가를 바꾸지 않았다는 사실도 두 사람 사이의 대화와 당시 상황을 통해 확인됩니다.'}
+      {letter:'A',keyword:'금품 전달 내역',title:'문자 기록에 남은 금품 전달과 사업 피해',body:'김사업과 야마모토 사이의 문자 기록에서 김사업이 약 3억 원 상당의 금품을 전달했으나 우호적인 평가를 받지 못한 정황이 확인됩니다. 이후 야마모토의 혹평으로 김사업 회사의 주가는 약 35% 하락했고, 투자자 이탈과 가맹 계약 취소가 이어졌습니다. 김사업은 사업을 유지하기 위해 개인 자산을 담보로 잡고 부채까지 부담한 정황이 확인됩니다.'},
+      {letter:'B',keyword:'녹음기',title:'야마모토와 나눈 거래 대화',body:'김사업이 소지하고 있던 작은 녹음기에서 야마모토와 금품 전달 및 평가 약속을 두고 나눈 대화 일부가 복구되었습니다. 녹음에는 김사업이 금품을 전달하고 그 대가로 우호적인 평가를 기대했던 정황이 담겨 있습니다. 야마모토가 실제로 평가를 바꾸지 않았다는 사실도 두 사람 사이의 대화와 당시 상황을 통해 확인됩니다.'}
     ]},
     owner: {name:'박오너', items:[
-      {letter:'A',keyword:'출처 불명의 밍크고래 고기',title:'주방 냉장고에서 발견된 식자재',body:'키쿠 주방 냉장고에서 원산지와 납품 경로를 확인할 수 없는 밍크고래 고기 상자가 발견되었습니다. 일부 고기는 이미 손질된 상태였으며, 정상적인 식자재 발주·납품 기록에서는 해당 고기의 거래 경로를 확인할 수 없었습니다.'},
-      {letter:'B',keyword:'납품 경로 확인 메모',title:'야마모토의 휴대전화 메모',body:'야마모토의 휴대전화에서 “오늘 식사 후 박오너와 납품 경로를 확인할 것.”이라는 메모가 발견되었습니다. 메모에는 확인하려는 식자재의 이름이 구체적으로 적혀 있지 않습니다. 다만 야마모토가 식사가 끝난 뒤 박오너와 별도로 납품 경로를 확인하려 했다는 점은 분명합니다.'}
+      {letter:'A',keyword:'식자재 상자',title:'주방 냉장고에서 발견된 식자재',body:'키쿠 주방 냉장고에서 원산지와 납품 경로를 확인할 수 없는 밍크고래 고기 상자가 발견되었습니다. 일부 고기는 이미 손질된 상태였으며, 정상적인 식자재 발주·납품 기록에서는 해당 고기의 거래 경로를 확인할 수 없었습니다.'},
+      {letter:'B',keyword:'납품 메모',title:'야마모토의 휴대전화 메모',body:'야마모토의 휴대전화에서 “오늘 식사 후 박오너와 납품 경로를 확인할 것.”이라는 메모가 발견되었습니다. 메모에는 확인하려는 식자재의 이름이 구체적으로 적혀 있지 않습니다. 다만 야마모토가 식사가 끝난 뒤 박오너와 별도로 납품 경로를 확인하려 했다는 점은 분명합니다.'}
     ]},
     editor: {name:'조기자', items:[
-      {letter:'A',keyword:'성게알 원산지 오보',title:'미식 가이드북의 허위 기재',body:'조기자가 발간한 미식 가이드북에는 스시 아오이가 저가 수입산 성게알을 홋카이도산 고급 바훈우니로 속여 판매했다고 적혀 있었습니다. 그러나 해당 제품의 경매 증명서와 납품 기록에는 정상적인 홋카이도산으로 기재되어 있었습니다. 조기자는 자료 해석에 오류가 있을 가능성을 전달받고도 가이드북 내용을 정정하지 않았습니다.'},
-      {letter:'B',keyword:'19:37 간장 종지 CCTV',title:'작은 케이스와 간장 종지',body:'19:37 무렵의 식탁 CCTV에는 조기자가 작은 어두운색 케이스를 꺼내 손바닥 안에서 무언가를 확인한 뒤, 야마모토 앞에 놓인 간장 종지 쪽으로 손을 뻗는 모습이 촬영되어 있습니다. 다만 손과 종지 일부가 주변 사람의 움직임에 가려져 있어, 조기자가 실제로 무엇을 했는지는 영상만으로 확인할 수 없습니다.'}
+      {letter:'A',keyword:'오보 폭로 경고',title:'야마모토가 보낸 폭로 예고 메시지',body:'야마모토가 조기자에게 보낸 메시지에서 미식 가이드북의 성게알 원산지 보도가 경매 증명서와 납품 기록에 어긋난다는 사실을 확인했으며, 다음 날 해당 내용을 공개하겠다고 통보한 정황이 확인됩니다. 조기자는 오류 가능성을 전달받고도 가이드북 내용을 정정하지 않은 상태였습니다.'},
+      {letter:'B',keyword:'간장 종지 장면',title:'작은 케이스와 간장 종지',body:'19:37 무렵의 식탁 CCTV에는 조기자가 작은 어두운색 케이스를 꺼내 손바닥 안에서 무언가를 확인한 뒤, 야마모토 앞에 놓인 간장 종지 쪽으로 손을 뻗는 모습이 촬영되어 있습니다. 다만 손과 종지 일부가 주변 사람의 움직임에 가려져 있어, 조기자가 실제로 무엇을 했는지는 영상만으로 확인할 수 없습니다.'}
     ]},
     secretary: {name:'조비서', items:[
-      {letter:'A',keyword:'금품 전달 책임 전가 메시지',title:'야마모토가 조비서에게 보낸 메시지',body:'야마모토의 휴대전화에서 조비서에게 보낸 메시지가 복구되었습니다. 메시지에는 “오늘 밤 원본 자료를 반드시 가져와. 내일 문제가 생기면 금품을 받은 건 네가 독단적으로 진행한 일이라고 말해. 모든 책임은 네가 지게 될 거야.”라고 적혀 있었습니다. 야마모토가 금품 전달 문제가 드러날 경우 책임을 조비서에게 떠넘기려 했다는 정황이 확인됩니다.'},
-      {letter:'B',keyword:'사건 직후 서류봉투 이동',title:'CCTV에 기록된 봉투 반출 장면',body:'식당 내부 CCTV에는 야마모토가 쓰러진 직후 조비서가 코트 안쪽에 넣어 두었던 서류봉투를 꺼내 자신의 가방 안쪽 칸으로 옮기는 모습이 촬영되어 있습니다. 봉투를 옮긴 행동과 시점은 영상에서 확인되지만, CCTV 화면만으로 봉투 안에 어떤 문서가 들어 있었는지까지는 판독할 수 없습니다.'}
+      {letter:'A',keyword:'책임 전가 지시',title:'야마모토가 조비서에게 보낸 메시지',body:'야마모토의 휴대전화에서 조비서에게 보낸 메시지가 복구되었습니다. 메시지에는 “오늘 밤 원본 자료를 반드시 가져와. 내일 문제가 생기면 금품을 받은 건 네가 독단적으로 진행한 일이라고 말해. 모든 책임은 네가 지게 될 거야.”라고 적혀 있었습니다. 야마모토가 금품 전달 문제가 드러날 경우 책임을 조비서에게 떠넘기려 했다는 정황이 확인됩니다.'},
+      {letter:'B',keyword:'서류봉투 반출',title:'CCTV에 기록된 봉투 반출 장면',body:'식당 내부 CCTV에는 야마모토가 쓰러진 직후 조비서가 코트 안쪽에 넣어 두었던 서류봉투를 꺼내 자신의 가방 안쪽 칸으로 옮기는 모습이 촬영되어 있습니다. 봉투를 옮긴 행동과 시점은 영상에서 확인되지만, CCTV 화면만으로 봉투 안에 어떤 문서가 들어 있었는지까지는 판독할 수 없습니다.'}
     ]}
   };
 
@@ -310,6 +383,77 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
   $('modalX').addEventListener('click', closePrivate);
   overlay.addEventListener('click', (event) => { if (event.target === overlay) closePrivate(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !overlay.hidden) closePrivate(); });
+
+  // Public field archive: available to everyone without consuming a private clue.
+  const fieldMaterials = {
+    menu: {
+      title:'현장 자료실 · 오늘의 오마카세',
+      html:`<div class="field-detail"><div class="menu-sheet"><div class="menu-heading">菊 · おまかせ</div><div class="menu-sub">KIKU / PRIVATE DINNER / COURSE MENU</div>
+        <div class="menu-row"><div class="menu-time">19:00</div><div><div class="menu-dish">프라이빗 디너 시작</div><div class="menu-caption">초청 인원 입장 및 식사 시작</div></div></div>
+        <div class="menu-row"><div class="menu-time">19:15</div><div><div class="menu-dish">트러플 차완무시</div><div class="menu-caption">츠마미 코스</div></div></div>
+        <div class="menu-row"><div class="menu-time">19:40</div><div><div class="menu-dish">광어 초밥</div><div class="menu-caption">첫 번째 스시 · 간장 종지가 테이블에 놓임</div></div></div>
+        <div class="menu-row"><div class="menu-time">19:55</div><div><div class="menu-dish">따뜻한 말차</div><div class="menu-caption">입가심용 차</div></div></div>
+        <div class="menu-row"><div class="menu-time">20:00</div><div><div class="menu-dish">참치 뱃살 초밥</div><div class="menu-caption">메인 코스</div></div></div>
+        <div class="menu-row"><div class="menu-time">20:10</div><div><div class="menu-dish">레인보우 셔벗</div><div class="menu-caption">디저트</div></div></div>
+      </div><div class="field-note">메뉴에 기재된 명칭은 손님에게 안내된 코스명입니다. 실제 식자재의 정체나 납품 경로를 보증하는 표기는 아닙니다.</div></div>`
+    },
+    layout: {
+      title:'현장 자료실 · 식당 공간 배치도',
+      html:`<div class="field-detail"><div class="venue-map"><div class="map-room">
+        <div class="map-entry">입구 / 대기 공간</div>
+        <div class="map-flow">서비스 동선</div>
+        <div class="map-counter"><div class="map-counter-title">檜 · 히노끼 카운터</div><div class="map-seats">
+          <div class="map-seat">다른 참석자 좌석</div><div class="map-seat">다른 참석자 좌석</div>
+          <div class="map-seat victim">야마모토 · 피해자</div><div class="map-seat adjacent">김사업 · 야마모토 옆자리</div>
+          <div class="map-seat">다른 참석자 좌석</div><div class="map-seat">다른 참석자 좌석</div>
+        </div></div>
+        <div class="map-flow">주방과 카운터를 잇는 동선</div>
+        <div class="map-service"><div class="map-zone">주방 안쪽<br>식자재 손질 · 코스 준비</div><div class="map-zone">서비스 동선<br>음식과 차 전달</div></div>
+      </div></div><div class="field-note">공개된 자료에서 확인되는 관계는 김사업이 야마모토의 옆자리에 앉았다는 사실입니다. 도식의 좌우 방향과 나머지 참석자의 개별 좌석 위치는 실제 좌석 번호를 뜻하지 않는 공간 참고용 표시입니다.</div></div>`
+    },
+    scene: {
+      title:'현장 자료실 · 사건 현장 기록',
+      html:`<div class="field-detail"><p>폭우가 긴자의 유리창을 두드리던 밤, 프리미엄 빌딩 8층의 키쿠에서는 소수의 초청 인원만 참석한 프라이빗 디너가 진행되고 있었습니다. 히노끼 카운터 위에는 마지막 코스의 흔적이 남아 있었습니다.</p>
+        <div class="scene-list">
+          <div class="scene-item"><span class="scene-mark"></span><div><b>피해자의 상태</b><br>야마모토는 카운터 아래 바닥에 쓰러져 있었고, 입가에는 푸른빛을 띠는 미세한 거품이 묻어 있었습니다.</div></div>
+          <div class="scene-item"><span class="scene-mark"></span><div><b>식탁 위</b><br>야마모토의 자리에는 엎질러진 찻잔과 절반가량 베어 먹은 참치 뱃살 초밥, 간장 종지가 남아 있었습니다.</div></div>
+          <div class="scene-item"><span class="scene-mark"></span><div><b>바닥에 떨어진 물건</b><br>야마모토가 늘 지니던 비밀 평론 수첩이 바닥에 떨어져 있었습니다. 오늘 날짜의 기록이 적힌 마지막 페이지는 거칠게 찢겨 사라졌습니다.</div></div>
+          <div class="scene-item"><span class="scene-mark"></span><div><b>확인 시각</b><br>야마모토가 쓰러진 시각은 20:20으로 기록되었습니다.</div></div>
+        </div><div class="field-note">위 내용은 현장에서 처음 확인된 외관과 물건의 위치를 정리한 기록입니다. 각 물건이 사건에 어떤 의미를 갖는지는 별도로 판단해야 합니다.</div></div>`
+    },
+    ticket: {
+      title:'현장 자료실 · 오래된 호텔 보관증',
+      html:`<div class="field-detail"><div class="ticket"><div class="ticket-brand">HOTEL · GINZA</div><div class="ticket-title">LUGGAGE DEPOSIT / CLAIM CHECK</div>
+        <div class="ticket-row"><span>보관 번호</span><strong>0427</strong></div>
+        <div class="ticket-row"><span>발행일</span><strong>일부 마모 · 판독 불가</strong></div>
+        <div class="ticket-row"><span>호텔명</span><strong>일부 글자만 식별 가능</strong></div>
+        <div class="ticket-row"><span>보관 물품</span><strong>기재 없음</strong></div>
+        <div class="ticket-stamp">DEPOSIT</div></div>
+        <p style="margin-top:16px">야마모토의 개인 소지품 사이에서 오래된 호텔 수하물 보관증 한 장이 발견되었습니다. 보관 번호는 식별되지만, 호텔명과 발행일은 종이가 마모되어 정확히 확인하기 어렵습니다. 보관 물품을 적는 칸은 비어 있습니다.</p>
+        <div class="field-note">보관증에서 확인되는 정보만 기록되어 있습니다. 보관품의 종류나 보관 목적은 현재 자료만으로 알 수 없습니다.</div></div>`
+    }
+  };
+  function showFieldMaterial(key) {
+    const material = fieldMaterials[key];
+    if (!material) return;
+    $('privateModalTitle').textContent = material.title;
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = material.html;
+    const actions = document.createElement('div');
+    actions.className = 'modal-actions';
+    const close = document.createElement('button');
+    close.className = 'btn primary';
+    close.type = 'button';
+    close.textContent = '닫기';
+    close.addEventListener('click', closePrivate);
+    actions.append(close);
+    modalContent.replaceChildren(wrapper, actions);
+    overlay.hidden = false;
+    $('modalX').focus();
+  }
+  document.querySelectorAll('[data-field]').forEach(button => {
+    button.addEventListener('click', () => showFieldMaterial(button.dataset.field));
+  });
 
   // Final reveal remains open until a new game reset.
   const finalReveal = $('finalReveal');
