@@ -53,9 +53,9 @@ h2{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.06em;
 .common-top{padding:17px 17px 10px;display:flex;justify-content:space-between;align-items:center}
 .common-code{font-size:10px;letter-spacing:.2em;color:var(--gold)}
 .lock-mark{color:#8e8b7b;font-size:17px}
-.common-title{font-family:var(--serif);font-size:19px;padding:0 17px;margin:0 0 8px;font-weight:500}
-.common-intro{font-size:11px;color:var(--muted);padding:0 17px;line-height:1.65;margin:0 0 15px}
-.common-body{margin:0 17px 16px;padding:13px 14px;background:rgba(7,12,10,.48);border-left:2px solid var(--gold);font-size:13px;line-height:1.85;color:#eee8dc;white-space:pre-line}
+.common-title{font-family:var(--serif);font-size:19px;padding:0 17px;margin:0 0 8px;font-weight:500;word-break:keep-all;overflow-wrap:break-word}
+.common-intro{font-size:11px;color:var(--muted);padding:0 17px;line-height:1.65;margin:0 0 15px;word-break:keep-all;overflow-wrap:break-word}
+.common-body{margin:0 17px 16px;padding:13px 14px;background:rgba(7,12,10,.48);border-left:2px solid var(--gold);font-size:13px;line-height:1.85;color:#eee8dc;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word}
 .common-actions{padding:0 17px 17px;margin-top:auto}
 .common-card.revealed{border-color:rgba(199,166,106,.58)}
 .common-card.revealed .lock-mark{color:var(--gold2)}
@@ -68,13 +68,13 @@ h2{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.06em;
 .notice{border:1px solid rgba(199,166,106,.2);background:rgba(199,166,106,.045);padding:13px 15px;color:var(--muted);font-size:11px;line-height:1.8;margin-top:13px}
 .final-card{border:1px solid rgba(155,59,64,.55);background:linear-gradient(145deg,rgba(155,59,64,.14),rgba(24,33,30,.95) 65%);padding:18px;border-radius:4px}
 .final-card h3{font-family:var(--serif);font-size:18px;font-weight:500;margin:0 0 7px}
-.final-text{font-size:13px;line-height:1.9;color:#eee5d9;margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(185,81,82,.35)}
+.final-text{font-size:13px;line-height:1.9;color:#eee5d9;margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(185,81,82,.35);word-break:keep-all;overflow-wrap:break-word}
 .final-culprit{font-family:var(--serif);font-size:28px;color:#f0c6c2;letter-spacing:.12em;margin:5px 0 8px}
 footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display:flex;justify-content:space-between;gap:12px;color:#777e75;font-size:10px;letter-spacing:.12em}
 /* private reveal overlay */
 .overlay{position:fixed;inset:0;z-index:20;background:rgba(4,8,6,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
 .overlay[hidden]{display:none}
-.modal{width:min(560px,100%);max-height:min(84vh,760px);overflow:auto;background:linear-gradient(145deg,#202b26,#111815 68%);border:1px solid rgba(199,166,106,.55);border-radius:5px;box-shadow:0 22px 80px rgba(0,0,0,.65);padding:21px}
+.modal{width:min(560px,100%);max-height:min(84vh,760px);overflow:auto;background:linear-gradient(145deg,#202b26,#111815 68%);border:1px solid rgba(199,166,106,.55);border-radius:5px;box-shadow:0 22px 80px rgba(0,0,0,.65);padding:21px;word-break:keep-all;overflow-wrap:break-word}
 .modal-top{display:flex;align-items:start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:15px}
 .modal-eyebrow{font-size:10px;color:var(--gold);letter-spacing:.2em;margin-bottom:5px}
 .modal-title{font-family:var(--serif);font-size:23px;font-weight:500;margin:0}
@@ -83,12 +83,12 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 .hint-pick-list{display:grid;gap:9px}
 .hint-pick{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--ink);border-radius:3px}
 .hint-pick:hover{border-color:var(--gold);background:rgba(199,166,106,.08)}
-.hint-pick strong{font-family:var(--serif);font-weight:500;font-size:17px}
+.hint-pick strong{font-family:var(--serif);font-weight:500;font-size:17px;word-break:keep-all;overflow-wrap:break-word}
 .hint-pick small{color:var(--muted);font-size:10px;letter-spacing:.1em}
 .hint-content{background:rgba(6,11,9,.55);border:1px solid rgba(199,166,106,.22);padding:18px;border-radius:3px}
 .hint-keyword{display:inline-block;color:var(--gold2);border:1px solid rgba(199,166,106,.4);font-size:10px;letter-spacing:.15em;padding:5px 8px;margin-bottom:13px}
-.hint-content h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0 0 10px}
-.hint-content p{font-size:14px;line-height:1.95;margin:0;color:#eee8dd;white-space:pre-line}
+.hint-content h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0 0 10px;word-break:keep-all;overflow-wrap:break-word}
+.hint-content p{font-size:14px;line-height:1.95;margin:0;color:#eee8dd;white-space:pre-line;word-break:keep-all;overflow-wrap:break-word}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
 
 /* public field archive */
@@ -97,13 +97,13 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 .field-card:after{content:"";position:absolute;right:-18px;bottom:-25px;width:92px;height:92px;border:1px solid rgba(199,166,106,.12);border-radius:50%}
 .field-card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .field-no{font-size:10px;letter-spacing:.2em;color:var(--gold)}
-.field-name{font-family:var(--serif);font-size:19px;font-weight:500}
-.field-summary{font-size:11px;line-height:1.7;color:var(--muted);max-width:90%}
+.field-name{font-family:var(--serif);font-size:19px;font-weight:500;word-break:keep-all;overflow-wrap:break-word}
+.field-summary{font-size:11px;line-height:1.7;color:var(--muted);max-width:90%;word-break:keep-all;overflow-wrap:break-word}
 .field-action{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.1em;color:var(--gold2)}
-.field-detail{font-size:13px;line-height:1.9;color:#eee8dd}
-.field-detail p{margin:0 0 12px}
+.field-detail{font-size:13px;line-height:1.9;color:#eee8dd;word-break:keep-all;overflow-wrap:break-word}
+.field-detail p{margin:0 0 12px;word-break:keep-all;overflow-wrap:break-word}
 .field-detail p:last-child{margin-bottom:0}
-.field-note{padding:12px 13px;border-left:2px solid var(--gold);background:rgba(199,166,106,.07);color:#d8cfbd;font-size:11px;line-height:1.8;margin-top:14px}
+.field-note{padding:12px 13px;border-left:2px solid var(--gold);background:rgba(199,166,106,.07);color:#d8cfbd;font-size:11px;line-height:1.8;margin-top:14px;word-break:keep-all;overflow-wrap:break-word}
 .menu-sheet{border:1px solid rgba(199,166,106,.32);padding:15px;background:linear-gradient(150deg,rgba(199,166,106,.08),transparent 55%),rgba(7,12,10,.4)}
 .menu-heading{text-align:center;color:var(--gold2);font-family:var(--serif);font-size:18px;letter-spacing:.16em;margin-bottom:4px}
 .menu-sub{text-align:center;color:var(--muted);font-size:9px;letter-spacing:.2em;margin-bottom:14px}
@@ -122,6 +122,16 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 .map-seat{padding:10px 7px;border:1px solid rgba(255,255,255,.12);text-align:center;font-size:11px;color:var(--muted);background:rgba(255,255,255,.025)}
 .map-seat.victim{border-color:rgba(155,59,64,.7);background:rgba(155,59,64,.12);color:#f0c6c2}
 .map-seat.adjacent{border-color:rgba(199,166,106,.5);color:var(--gold2)}
+.map-guest-seats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.map-guest-seats .map-seat{min-width:0;padding:10px 3px;font-size:10px;line-height:1.55;display:flex;flex-direction:column;justify-content:center;min-height:68px}
+.map-guest-seats .map-seat small{font-size:8px;line-height:1.35;color:inherit;opacity:.85}
+.map-staff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map-staff{padding:12px 10px;border:1px solid rgba(199,166,106,.22);background:rgba(199,166,106,.045);text-align:center;min-width:0}
+.map-staff strong{display:block;font-family:var(--serif);font-size:17px;font-weight:500;color:var(--gold2);margin:4px 0 5px}
+.map-staff-role{font-size:9px;color:var(--gold);letter-spacing:.04em;line-height:1.5}
+.map-staff p{margin:0;font-size:10px;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
+.chef-station{border-color:rgba(199,166,106,.22)}
+.owner-station{border-color:rgba(199,166,106,.48);background:rgba(199,166,106,.075)}
 .map-service{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .map-zone{padding:10px;text-align:center;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.1);color:var(--muted);font-size:10px}
 .scene-list{display:grid;gap:8px;margin-top:12px}
@@ -138,7 +148,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 .ticket-stamp{text-align:center;color:#8c3d35;font-family:var(--serif);font-size:15px;letter-spacing:.18em;border:1px solid rgba(140,61,53,.55);width:max-content;padding:4px 9px;margin:13px auto 5px;transform:rotate(-5deg)}
 
 @media(max-width:700px){.field-grid{grid-template-columns:1fr}.person-grid{grid-template-columns:repeat(2,1fr)}.person-card:last-child:nth-child(odd){grid-column:1/-1}.person-card{min-height:113px}.common-grid{grid-template-columns:1fr}.common-card{min-height:0}.common-title{font-size:18px}.section-head{align-items:start;flex-direction:column}.section-note{text-align:left}}
-@media(max-width:380px){.shell{padding-left:12px;padding-right:12px}.timer-panel{padding-left:10px;padding-right:10px}.timer-controls .btn{padding:9px 11px}.person-grid{gap:7px}}
+@media(max-width:380px){.shell{padding-left:12px;padding-right:12px}.timer-panel{padding-left:10px;padding-right:10px}.timer-controls .btn{padding:9px 11px}.person-grid{gap:7px}.map-guest-seats .map-seat{font-size:9px;padding:8px 2px}.map-staff-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -387,7 +397,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
   // Public field archive: available to everyone without consuming a private clue.
   const fieldMaterials = {
     menu: {
-      title:'현장 자료실 · 오늘의 오마카세',
+      title:'오늘의 오마카세',
       html:`<div class="field-detail"><div class="menu-sheet"><div class="menu-heading">菊 · おまかせ</div><div class="menu-sub">KIKU / PRIVATE DINNER / COURSE MENU</div>
         <div class="menu-row"><div class="menu-time">19:00</div><div><div class="menu-dish">프라이빗 디너 시작</div><div class="menu-caption">초청 인원 입장 및 식사 시작</div></div></div>
         <div class="menu-row"><div class="menu-time">19:15</div><div><div class="menu-dish">트러플 차완무시</div><div class="menu-caption">츠마미 코스</div></div></div>
@@ -398,21 +408,28 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
       </div><div class="field-note">메뉴에 기재된 명칭은 손님에게 안내된 코스명입니다. 실제 식자재의 정체나 납품 경로를 보증하는 표기는 아닙니다.</div></div>`
     },
     layout: {
-      title:'현장 자료실 · 식당 공간 배치도',
+      title:'식당 공간 배치도',
       html:`<div class="field-detail"><div class="venue-map"><div class="map-room">
         <div class="map-entry">입구 / 대기 공간</div>
-        <div class="map-flow">서비스 동선</div>
-        <div class="map-counter"><div class="map-counter-title">檜 · 히노끼 카운터</div><div class="map-seats">
-          <div class="map-seat">다른 참석자 좌석</div><div class="map-seat">다른 참석자 좌석</div>
-          <div class="map-seat victim">야마모토 · 피해자</div><div class="map-seat adjacent">김사업 · 야마모토 옆자리</div>
-          <div class="map-seat">다른 참석자 좌석</div><div class="map-seat">다른 참석자 좌석</div>
-        </div></div>
-        <div class="map-flow">주방과 카운터를 잇는 동선</div>
-        <div class="map-service"><div class="map-zone">주방 안쪽<br>식자재 손질 · 코스 준비</div><div class="map-zone">서비스 동선<br>음식과 차 전달</div></div>
-      </div></div><div class="field-note">공개된 자료에서 확인되는 관계는 김사업이 야마모토의 옆자리에 앉았다는 사실입니다. 도식의 좌우 방향과 나머지 참석자의 개별 좌석 위치는 실제 좌석 번호를 뜻하지 않는 공간 참고용 표시입니다.</div></div>`
+        <div class="map-flow">손님 입장 동선</div>
+        <div class="map-counter"><div class="map-counter-title">檜 · 히노끼 카운터 / 손님 좌석</div>
+          <div class="map-seats map-guest-seats">
+            <div class="map-seat">조비서</div>
+            <div class="map-seat victim">야마모토<br><small>피해자</small></div>
+            <div class="map-seat adjacent">김사업<br><small>야마모토 옆자리</small></div>
+            <div class="map-seat">조기자</div>
+          </div>
+        </div>
+        <div class="map-flow">카운터 안쪽 · 직원 작업 공간</div>
+        <div class="map-staff-grid">
+          <div class="map-staff chef-station"><span class="map-staff-role">보조 셰프 · 준비 구역</span><strong>조셰프</strong><p>주방과 카운터 사이에서 트러플 차완무시와 말차를 준비하고 전달하는 위치</p></div>
+          <div class="map-staff owner-station"><span class="map-staff-role">오너 / 수석 셰프 · 메인 작업대</span><strong>박오너</strong><p>히노끼 카운터 안쪽 중앙에서 스시를 조리하고 메인 코스를 직접 제공하는 위치</p></div>
+        </div>
+        <div class="map-service"><div class="map-zone">주방 안쪽<br>식자재 손질 · 코스 준비</div><div class="map-zone">서비스 통로<br>음식과 차 전달</div></div>
+      </div></div><div class="field-note">손님 좌석은 야마모토, 김사업, 조기자, 조비서 네 자리로 구성했습니다. 김사업은 야마모토의 바로 옆자리에 배치했습니다. 박오너와 조셰프는 손님석이 아닌 카운터 안쪽의 조리·서비스 작업 위치에 표시했습니다.</div></div>`
     },
     scene: {
-      title:'현장 자료실 · 사건 현장 기록',
+      title:'사건 현장 기록',
       html:`<div class="field-detail"><p>폭우가 긴자의 유리창을 두드리던 밤, 프리미엄 빌딩 8층의 키쿠에서는 소수의 초청 인원만 참석한 프라이빗 디너가 진행되고 있었습니다. 히노끼 카운터 위에는 마지막 코스의 흔적이 남아 있었습니다.</p>
         <div class="scene-list">
           <div class="scene-item"><span class="scene-mark"></span><div><b>피해자의 상태</b><br>야마모토는 카운터 아래 바닥에 쓰러져 있었고, 입가에는 푸른빛을 띠는 미세한 거품이 묻어 있었습니다.</div></div>
@@ -422,7 +439,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
         </div><div class="field-note">위 내용은 현장에서 처음 확인된 외관과 물건의 위치를 정리한 기록입니다. 각 물건이 사건에 어떤 의미를 갖는지는 별도로 판단해야 합니다.</div></div>`
     },
     ticket: {
-      title:'현장 자료실 · 오래된 호텔 보관증',
+      title:'오래된 호텔 보관증',
       html:`<div class="field-detail"><div class="ticket"><div class="ticket-brand">HOTEL · GINZA</div><div class="ticket-title">LUGGAGE DEPOSIT / CLAIM CHECK</div>
         <div class="ticket-row"><span>보관 번호</span><strong>0427</strong></div>
         <div class="ticket-row"><span>발행일</span><strong>일부 마모 · 판독 불가</strong></div>
