@@ -147,6 +147,24 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
 .ticket-row strong{font-weight:700}
 .ticket-stamp{text-align:center;color:#8c3d35;font-family:var(--serif);font-size:15px;letter-spacing:.18em;border:1px solid rgba(140,61,53,.55);width:max-content;padding:4px 9px;margin:13px auto 5px;transform:rotate(-5deg)}
 
+
+/* Main section tabs */
+.tab-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:20px 0 22px}
+.tab-button{min-height:43px;padding:10px 8px;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.025);color:var(--muted);font-size:12px;letter-spacing:.04em;transition:.18s ease}
+.tab-button:hover{border-color:var(--gold);color:var(--ink)}
+.tab-button[aria-selected="true"]{background:rgba(199,166,106,.14);border-color:var(--gold);color:var(--gold2);box-shadow:inset 0 -2px 0 var(--gold)}
+.tab-panel[hidden]{display:none}
+.tab-panel>.section:first-child{margin-top:0}
+.overview-copy{border:1px solid var(--line);background:linear-gradient(145deg,rgba(199,166,106,.07),rgba(24,33,30,.75));padding:17px;border-radius:4px;margin:0 0 18px}
+.overview-copy h2{font-size:18px;margin:0 0 8px}
+.overview-copy p{font-size:13px;line-height:1.85;color:#ddd5c6;margin:0}
+.cast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cast-card{border:1px solid var(--line);border-radius:4px;padding:15px;background:linear-gradient(155deg,rgba(255,255,255,.025),transparent 55%),var(--panel)}
+.cast-name{font-family:var(--serif);font-size:18px;color:var(--gold2);margin-bottom:5px}
+.cast-role{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:700px){.tab-nav{gap:6px}.tab-button{font-size:11px;padding:9px 5px}.cast-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.tab-button{font-size:10px;letter-spacing:0}}
+
 @media(max-width:700px){.field-grid{grid-template-columns:1fr}.person-grid{grid-template-columns:repeat(2,1fr)}.person-card:last-child:nth-child(odd){grid-column:1/-1}.person-card{min-height:113px}.common-grid{grid-template-columns:1fr}.common-card{min-height:0}.common-title{font-size:18px}.section-head{align-items:start;flex-direction:column}.section-note{text-align:left}}
 @media(max-width:380px){.shell{padding-left:12px;padding-right:12px}.timer-panel{padding-left:10px;padding-right:10px}.timer-controls .btn{padding:9px 11px}.person-grid{gap:7px}.map-guest-seats .map-seat{font-size:9px;padding:8px 2px}.map-staff-grid{grid-template-columns:1fr}}
 </style>
@@ -160,6 +178,24 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
     <p class="subtitle">THE LAST COURSE · NO GAME MASTER</p>
   </header>
 
+
+
+
+
+  <nav class="tab-nav" role="tablist" aria-label="사건 정보 항목">
+    <button class="tab-button" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">사건개요</button>
+    <button class="tab-button" id="tab-cast" type="button" role="tab" aria-selected="false" aria-controls="panel-cast" data-tab="cast" tabindex="-1">등장인물</button>
+    <button class="tab-button" id="tab-field" type="button" role="tab" aria-selected="false" aria-controls="panel-field" data-tab="field" tabindex="-1">현장자료실</button>
+    <button class="tab-button" id="tab-common" type="button" role="tab" aria-selected="false" aria-controls="panel-common" data-tab="common" tabindex="-1">공용힌트</button>
+    <button class="tab-button" id="tab-private" type="button" role="tab" aria-selected="false" aria-controls="panel-private" data-tab="private" tabindex="-1">인물힌트</button>
+    <button class="tab-button" id="tab-final" type="button" role="tab" aria-selected="false" aria-controls="panel-final" data-tab="final" tabindex="-1">최종발표</button>
+  </nav>
+
+  <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="overview-copy">
+      <h2>사건개요</h2>
+      <p>긴자 키쿠의 프라이빗 디너에서 야마모토가 쓰러진 사건입니다. 메뉴와 현장 기록, 공용 힌트 및 각 인물의 개인 힌트를 확인하고 서로 대조해 사건을 추리하세요.</p>
+    </div>
   <section class="timer-panel" aria-label="게임 카운트다운">
     <div class="timer-label">DINNER SESSION · COUNTDOWN</div>
     <div class="timer" id="timerDisplay" aria-live="off">45:00</div>
@@ -175,8 +211,25 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
       <button class="btn subtle" id="setDurationBtn" type="button">설정 적용</button>
     </div>
   </section>
+  </div>
 
-  <section class="section" aria-labelledby="commonHeading">
+  <div class="tab-panel" id="panel-cast" role="tabpanel" aria-labelledby="tab-cast" hidden>
+    <section class="section" aria-labelledby="castHeading">
+      <div class="section-head">
+        <div><div class="section-kicker">THE GUESTS & STAFF</div><h2 id="castHeading">등장인물</h2></div>
+        <div class="section-note">사건에 참석한 인물과 각자의 역할</div>
+      </div>
+      <div class="cast-grid">
+        <article class="cast-card"><div class="cast-name">조셰프</div><div class="cast-role">보조 셰프 · 20대 여성</div></article>
+        <article class="cast-card"><div class="cast-name">김사업</div><div class="cast-role">VIP 사업가 · 30대 남성</div></article>
+        <article class="cast-card"><div class="cast-name">박오너</div><div class="cast-role">오너 / 수석 셰프 · 40대 남성</div></article>
+        <article class="cast-card"><div class="cast-name">조기자</div><div class="cast-role">미식 잡지 수석 에디터 · 30대 여성</div></article>
+        <article class="cast-card"><div class="cast-name">조비서</div><div class="cast-role">개인 비서 · 30대 남성</div></article>
+        <article class="cast-card"><div class="cast-name">야마모토</div><div class="cast-role">프라이빗 디너의 초청 손님 · 피해자</div></article>
+      </div>
+    </section>
+  </div>
+  <div class="tab-panel" id="panel-common" role="tabpanel" aria-labelledby="tab-common" hidden>\n  <section class="section" aria-labelledby="commonHeading">
     <div class="section-head">
       <div><div class="section-kicker">PUBLIC EVIDENCE</div><h2 id="commonHeading">공용 힌트</h2></div>
       <div class="section-note">힌트는 각각 공개 버튼을 누르면<br>새 게임 전까지 계속 표시됩니다.</div>
@@ -197,9 +250,9 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
         <div class="common-actions"><button class="btn primary" id="revealB" type="button">힌트 2 공개</button></div>
       </article>
     </div>
-  </section>
+  </section>\n  </div>
 
-  <section class="section" aria-labelledby="fieldHeading">
+  <div class="tab-panel" id="panel-field" role="tabpanel" aria-labelledby="tab-field" hidden>\n  <section class="section" aria-labelledby="fieldHeading">
     <div class="section-head">
       <div><div class="section-kicker">THE KIKU ARCHIVE</div><h2 id="fieldHeading">현장 자료실</h2></div>
       <div class="section-note">힌트 열람 횟수와 관계없이<br>모든 참가자가 자유롭게 확인할 수 있습니다.</div>
@@ -223,9 +276,9 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
       </button>
     </div>
     <div class="notice">현장 자료실은 게임 내내 자유롭게 열람할 수 있는 공통 자료입니다. 이 자료들은 개인 힌트 공개 횟수를 소모하지 않습니다.</div>
-  </section>
+  </section>\n  </div>
 
-  <section class="section" aria-labelledby="privateHeading">
+  <div class="tab-panel" id="panel-private" role="tabpanel" aria-labelledby="tab-private" hidden>\n  <section class="section" aria-labelledby="privateHeading">
     <div class="section-head">
       <div><div class="section-kicker">PRIVATE EVIDENCE</div><h2 id="privateHeading">인물별 개인 힌트</h2></div>
       <div class="section-note">인물을 선택한 뒤 구체적인 키워드를 확인하세요.<br>닫기를 누르면 공개된 내용은 즉시 사라집니다.</div>
@@ -238,9 +291,9 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
       <button class="person-card" type="button" data-character="secretary"><span class="person-name">조비서</span><span class="person-role">개인 비서 · 30대 남성</span><span class="person-open">개인 힌트 열람　↗</span></button>
     </div>
     <div class="notice">개인 힌트는 A/B 두 장으로 구성되어 있습니다. 목록에는 내용 대신 키워드만 표시됩니다. 플레이어가 확인을 마치면 반드시 <b>닫기</b>를 눌러 메인 화면으로 돌아가세요.</div>
-  </section>
+  </section>\n  </div>
 
-  <section class="section" aria-labelledby="finalHeading">
+  <div class="tab-panel" id="panel-final" role="tabpanel" aria-labelledby="tab-final" hidden>\n  <section class="section" aria-labelledby="finalHeading">
     <div class="section-head">
       <div><div class="section-kicker">FINAL REVELATION</div><h2 id="finalHeading">최종 범인 발표</h2></div>
       <div class="section-note">최종 투표와 변론이 끝난 뒤<br>마지막으로 공개하세요.</div>
@@ -258,7 +311,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
         </div>
       </div>
     </div>
-  </section>
+  </section>\n  </div>
 
   <footer><span>KIKU · GINZA CASE FILE</span><span>ONE DEVICE / NO GAME MASTER</span></footer>
 </div>
@@ -282,6 +335,33 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:40px;display
     set(key, value) { try { localStorage.setItem(key, String(value)); } catch {} },
     remove(key) { try { localStorage.removeItem(key); } catch {} }
   };
+
+
+  // Top-level navigation: switch panels without altering any clue content or state.
+  const tabButtons = Array.from(document.querySelectorAll('[data-tab]'));
+  const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+  function activateTab(name, moveFocus = false) {
+    tabButtons.forEach(button => {
+      const active = button.dataset.tab === name;
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+      button.tabIndex = active ? 0 : -1;
+      if (active && moveFocus) button.focus();
+    });
+    tabPanels.forEach(panel => { panel.hidden = panel.id !== 'panel-' + name; });
+  }
+  tabButtons.forEach((button, index) => {
+    button.addEventListener('click', () => activateTab(button.dataset.tab));
+    button.addEventListener('keydown', event => {
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabButtons.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabButtons.length) % tabButtons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabButtons.length - 1;
+      else return;
+      event.preventDefault();
+      activateTab(tabButtons[next].dataset.tab, true);
+    });
+  });
 
   const hints = {
     chef: {name:'조셰프', items:[
